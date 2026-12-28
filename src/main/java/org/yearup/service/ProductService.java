@@ -46,6 +46,8 @@ public class ProductService
         return productRepository.save(product);
     }
 
+    //! Overwrites the product's old values with the new information the admin sends.
+    //! Every field needs its own line here. If a line is missing, that field is left alone and stays how it was.
     public Product update(int productId, Product product)
     {
         Product existing = productRepository.findById(productId).orElseThrow();
@@ -54,6 +56,7 @@ public class ProductService
         existing.setCategoryId(product.getCategoryId());
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
+        existing.setStock(product.getStock());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
         return productRepository.save(existing);

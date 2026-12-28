@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.jdbc.Sql;
 import org.yearup.models.Product;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -58,5 +59,27 @@ class ProductServiceTest
         // assert
         assertTrue(actual.stream().anyMatch(p -> p.isFeatured()), "Because featured products should be in the results.");
         assertTrue(actual.stream().anyMatch(p -> !p.isFeatured()), "Because products that aren't featured should be there too.");
+    }
+
+    @Test
+    public void update_shouldSave_everyField()
+    {
+        // arrange
+        int productId = productService.search(null, null, null, null).get(0).getProductId();
+        Product changes = new Product(0, "New Name", new BigDecimal("12.34"), 3, "New description", "New subcategory", 77, true, "new-image.jpg");
+
+        // act
+        productService.update(productId, changes);
+        Product actual = productService.getById(productId);
+
+        // assert
+        assertEquals("New Name", actual.getName(), "Because the name was changed.");
+        assertEquals(new BigDecimal("12.34"), actual.getPrice(), "Because the price was changed.");
+        assertEquals(3, actual.getCategoryId(), "Because the category was changed.");
+        assertEquals("New description", actual.getDescription(), "Because the description was changed.");
+        assertEquals("New subcategory", actual.getSubCategory(), "Because the subcategory was changed.");
+        assertEquals(77, actual.getStock(), "Because the stock was changed.");
+        assertTrue(actual.isFeatured(), "Because the product was changed to featured.");
+        assertEquals("new-image.jpg", actual.getImageUrl(), "Because the image was changed.");
     }
 }
