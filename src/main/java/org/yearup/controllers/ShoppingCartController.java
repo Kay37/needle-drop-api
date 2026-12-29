@@ -4,7 +4,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
@@ -45,7 +44,7 @@ public class ShoppingCartController {
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
-        shoppingCartService.addProduct(user.getId(), productId);
+        shoppingCartService.addProduct(userId, productId);
         ShoppingCart cart = getCart(principal);
         return ResponseEntity.status(HttpStatus.CREATED).body(cart);
     }
