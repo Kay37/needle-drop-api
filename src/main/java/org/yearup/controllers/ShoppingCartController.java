@@ -40,7 +40,7 @@ public class ShoppingCartController
         // use the shoppingCartService to get all items in the cart and return the cart
         return shoppingCartService.getByUserId(userId);
     }
-    
+
     @PostMapping("/products/{productId}")
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<ShoppingCart> addProduct(Principal principal, @PathVariable int productId)
@@ -56,9 +56,16 @@ public class ShoppingCartController
     // add a PUT method to update an existing product in the cart - the url should be
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
-
-
-    // add a DELETE method to clear all products from the current users cart
-    // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
-
+    
+    @DeleteMapping
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<ShoppingCart> clearCart(Principal principal)
+    {
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+        shoppingCartService.clearCart(userId);
+        ShoppingCart cart = getCart(principal);
+        return ResponseEntity.ok().body(cart);
+    }
 }
