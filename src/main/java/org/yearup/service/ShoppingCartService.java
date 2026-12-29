@@ -10,20 +10,17 @@ import org.yearup.repository.ShoppingCartRepository;
 import java.util.List;
 
 @Service
-public class ShoppingCartService
-{
+public class ShoppingCartService {
     // a shopping cart is built from cart rows plus a product lookup for each row
     private final ShoppingCartRepository shoppingCartRepository;
     private final ProductService productService;
 
-    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService)
-    {
+    public ShoppingCartService(ShoppingCartRepository shoppingCartRepository, ProductService productService) {
         this.shoppingCartRepository = shoppingCartRepository;
         this.productService = productService;
     }
 
-    public ShoppingCart getByUserId(int userId)
-    {
+    public ShoppingCart getByUserId(int userId) {
         ShoppingCart shoppingCart = new ShoppingCart();
         List<CartItem> itemsInCart = shoppingCartRepository.findByUserId(userId);
         itemsInCart.forEach(cartItem -> {
@@ -52,6 +49,15 @@ public class ShoppingCartService
     @Transactional
     public void clearCart(int userId) {
         shoppingCartRepository.deleteByUserId(userId);
+    }
+
+    public void updateQuantity(int userId, int productId, int quantity) {
+        CartItem cartItem = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+        if (cartItem != null) {
+            cartItem.setQuantity(quantity);
+            shoppingCartRepository.save(cartItem);
+        }
+
     }
 
 }
