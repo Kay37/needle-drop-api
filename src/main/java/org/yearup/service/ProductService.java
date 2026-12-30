@@ -17,6 +17,9 @@ public class ProductService
         this.productRepository = productRepository;
     }
 
+    //? Each filter only runs if the shopper picked it. A null means they didn't, so every product passes.
+    //? There used to be one more filter here that only kept featured products, so shoppers saw 23 of the 63.
+    //? I removed it, and ProductServiceTest makes sure that bug doesn't sneak back in.
     public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
     {
         List<Product> products = categoryId != null
@@ -50,12 +53,16 @@ public class ProductService
     //! Every field needs its own line here. If a line is missing, that field is left alone and stays how it was.
     public Product update(int productId, Product product)
     {
+        //? The setStock line was missing. An admin could change the stock and get a 200 back, but the old
+        //? number stayed. It was easy to miss, because everything else saved and the status said it worked.
         Product existing = productRepository.findById(productId).orElseThrow();
         existing.setName(product.getName());
         existing.setPrice(product.getPrice());
         existing.setCategoryId(product.getCategoryId());
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
+        //? This expects the whole product. If stock is left out of the JSON, it saves as 0, because an int
+        //? can't be null. That's different from Categories, where null checks keep the old value.
         existing.setStock(product.getStock());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
