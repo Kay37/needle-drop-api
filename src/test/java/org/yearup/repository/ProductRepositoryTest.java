@@ -29,6 +29,6 @@ class ProductRepositoryTest
 
         // assert
         assertNotNull(actual, "Because product 1 should exist in the test database.");
-        assertEquals(new BigDecimal("499.99"), actual.getPrice(), "Because I tried to get product 1 from the database.");
+        assertEquals(new BigDecimal("29.99"), actual.getPrice(), "Because I tried to get product 1 from the database.");
     }
 }

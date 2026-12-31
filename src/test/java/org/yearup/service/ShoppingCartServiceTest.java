@@ -38,22 +38,22 @@ class ShoppingCartServiceTest
     @Autowired
     private EntityManager entityManager;
 
-    private Product smartphone;
-    private Product laptop;
+    private Product abbeyRoad;
+    private Product rumours;
 
     @BeforeEach
     public void findTwoProducts()
     {
         List<Product> products = productRepository.findAll();
-        smartphone = products.get(0);
-        laptop = products.get(1);
+        abbeyRoad = products.get(0);
+        rumours = products.get(1);
     }
 
     @Test
     public void addProduct_firstTime_shouldHave_quantityOfOne()
     {
         // arrange
-        int productId = smartphone.getProductId();
+        int productId = abbeyRoad.getProductId();
 
         // act
         shoppingCartService.addProduct(GEORGE, productId);
@@ -68,7 +68,7 @@ class ShoppingCartServiceTest
     public void addProduct_secondTime_shouldAdd_oneToTheQuantity()
     {
         // arrange
-        int productId = smartphone.getProductId();
+        int productId = abbeyRoad.getProductId();
         shoppingCartService.addProduct(GEORGE, productId);
 
         // act
@@ -84,7 +84,7 @@ class ShoppingCartServiceTest
     public void updateQuantity_shouldChange_theQuantityInTheCart()
     {
         // arrange
-        int productId = smartphone.getProductId();
+        int productId = abbeyRoad.getProductId();
         shoppingCartService.addProduct(GEORGE, productId);
 
         // act
@@ -99,8 +99,8 @@ class ShoppingCartServiceTest
     public void updateQuantity_productNotInCart_shouldChange_nothing()
     {
         // arrange
-        int inCart = smartphone.getProductId();
-        int notInCart = laptop.getProductId();
+        int inCart = abbeyRoad.getProductId();
+        int notInCart = rumours.getProductId();
         shoppingCartService.addProduct(GEORGE, inCart);
 
         // act
@@ -116,8 +116,8 @@ class ShoppingCartServiceTest
     public void clearCart_shouldLeave_anEmptyCart()
     {
         // arrange
-        shoppingCartService.addProduct(GEORGE, smartphone.getProductId());
-        shoppingCartService.addProduct(GEORGE, laptop.getProductId());
+        shoppingCartService.addProduct(GEORGE, abbeyRoad.getProductId());
+        shoppingCartService.addProduct(GEORGE, rumours.getProductId());
 
         // act
         shoppingCartService.clearCart(GEORGE);
@@ -131,8 +131,8 @@ class ShoppingCartServiceTest
     public void clearCart_shouldNotClear_someoneElsesCart()
     {
         // arrange
-        shoppingCartService.addProduct(GEORGE, smartphone.getProductId());
-        shoppingCartService.addProduct(ADMIN, smartphone.getProductId());
+        shoppingCartService.addProduct(GEORGE, abbeyRoad.getProductId());
+        shoppingCartService.addProduct(ADMIN, abbeyRoad.getProductId());
 
         // act
         shoppingCartService.clearCart(GEORGE);
@@ -146,7 +146,7 @@ class ShoppingCartServiceTest
     public void getByUserId_shouldShow_theRightProductAndTotal()
     {
         // arrange
-        int productId = smartphone.getProductId();
+        int productId = abbeyRoad.getProductId();
         shoppingCartService.addProduct(GEORGE, productId);
         shoppingCartService.updateQuantity(GEORGE, productId, 2);
 
@@ -154,21 +154,21 @@ class ShoppingCartServiceTest
         ShoppingCart actual = openCart(GEORGE);
 
         // assert
-        assertEquals("Smartphone", actual.get(productId).getProduct().getName(), "Because the join brings in the whole product.");
-        assertEquals(new BigDecimal("999.98"), actual.getTotal(), "Because 2 smartphones at 499.99 are 999.98.");
+        assertEquals("The Beatles - Abbey Road Vinyl", actual.get(productId).getProduct().getName(), "Because the join brings in the whole product.");
+        assertEquals(new BigDecimal("59.98"), actual.getTotal(), "Because 2 copies of Abbey Road at 29.99 are 59.98.");
     }
 
     @Test
     public void getByUserId_shouldNotShow_idsThatShoppersDontNeed()
     {
         // arrange
-        shoppingCartService.addProduct(GEORGE, smartphone.getProductId());
+        shoppingCartService.addProduct(GEORGE, abbeyRoad.getProductId());
 
         // act
         String json = new ObjectMapper().writeValueAsString(openCart(GEORGE));
 
         // assert
-        assertTrue(json.contains("Smartphone"), "Because the shopper should see the product.");
+        assertTrue(json.contains("The Beatles - Abbey Road Vinyl"), "Because the shopper should see the product.");
         assertFalse(json.contains("userId"), "Because shoppers don't need to see the user id.");
         assertFalse(json.contains("cartItemId"), "Because shoppers don't need to see the database row's id.");
     }
