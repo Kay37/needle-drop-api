@@ -25,6 +25,10 @@ public class ShoppingCartController {
         this.userService = userService;
     }
 
+    //? The principal is the person who's logged in. Spring gets it from the token sent with the request.
+    //? There is a unique token generated with each login.
+    //? From there it's a daisy chain: principal, to username, to user, to user id, to their cart.
+    //? The id is never in the URL, so nobody can change a number in their request and see someone else's cart.
     @GetMapping
     @PreAuthorize("isAuthenticated()")
     public ShoppingCart getCart(Principal principal) {

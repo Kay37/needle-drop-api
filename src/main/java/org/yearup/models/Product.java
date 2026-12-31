@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 
 import java.math.BigDecimal;
 
+//? @Entity tells Hibernate that this class matches a database table, and @Table says which one. The class is
+//? Product because one object is one record. The table is products because it holds all of them.
+//? CartItem relies on this to know which table to join to.
 @Entity
 @Table(name = "products")
 public class Product
