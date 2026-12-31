@@ -23,6 +23,9 @@ public class ProfileController {
         this.userService = userService;
     }
 
+    //? isAuthenticated() lets in anyone who's logged in, with any role. You need an account to have a profile,
+    //? and the API needs to know who's asking so that it can find the right one. Nobody can see or update a
+    //? profile without logging in, and each person only gets their own.
     @GetMapping
     @PreAuthorize("isAuthenticated()")
     public Profile getProfile(Principal principal) {
