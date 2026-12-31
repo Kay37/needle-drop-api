@@ -10,21 +10,21 @@ VALUES  (1, 'Joe',  'Joesephus', '800-555-1234', 'joejoesephus@email.com', '789 
 
 /* INSERT Categories */
 INSERT INTO categories (name, description)
-VALUES  ('Electronics',   'Explore the latest gadgets and electronic devices.'),
-        ('Fashion',       'Discover trendy clothing and accessories for men and women.'),
-        ('Home & Kitchen','Find everything you need to decorate and equip your home.');
+VALUES  ('Vinyl Records',     'Discover classic and modern albums on vinyl format.'),
+        ('CDs',               'Browse our extensive collection of compact discs.'),
+        ('Music Accessories', 'Everything you need for your music setup and collection.');
 
 /* INSERT Products */
 INSERT INTO products (name, price, category_id, description, image_url, stock, featured, subcategory)
-VALUES  ('Smartphone',       499.99, 1, 'A powerful and feature-rich smartphone for all your communication needs.', 'smartphone.jpg',     50, 0, 'Black'),
-        ('Laptop',           899.99, 1, 'A high-performance laptop for work and entertainment.',                    'laptop.jpg',         30, 0, 'Gray'),
-        ('Headphones',        99.99, 1, 'Immerse yourself in music with these high-quality headphones.',            'headphones.jpg',    100, 1, 'White'),
-        ('Men''s T-Shirt',    29.99, 2, 'A comfortable and stylish t-shirt for everyday wear.',                    'mens-tshirt.jpg',    50, 1, 'Charcoal'),
-        ('Men''s Jeans',      59.99, 2, 'Classic denim jeans for a timeless and casual look.',                     'mens-jeans.jpg',     30, 0, 'Blue'),
-        ('Men''s Dress Shirt',49.99, 2, 'A sophisticated dress shirt for formal occasions.',                       'mens-dress-shirt.jpg',40, 0, 'White'),
-        ('Women''s Dress',    79.99, 2, 'A beautiful and elegant dress for special occasions.',                    'womens-dress.jpg',   50, 0, 'Mint'),
-        ('Women''s Jeans',    69.99, 2, 'Comfortable and stylish jeans for a fashionable look.',                   'womens-jeans.jpg',   30, 1, 'Blue'),
-        ('Women''s Blouse',   49.99, 2, 'A versatile and chic blouse for everyday wear.',                         'womens-blouse.jpg',  40, 0, 'Lavender'),
-        ('Cookware Set',     149.99, 3, 'A comprehensive set of high-quality cookware for all your culinary needs.','cookware-set.jpg',  50, 1, 'Red'),
-        ('Coffee Maker',      79.99, 3, 'Brew your favorite coffee with this efficient and stylish coffee maker.', 'coffee-maker.jpg',   30, 0, 'Black'),
-        ('Kitchen Knife Set', 59.99, 3, 'A set of sharp and durable knives for effortless food preparation.',     'knife-set.jpg',      40, 1, 'Silver');
+VALUES  ('The Beatles - Abbey Road Vinyl',   29.99, 1, 'Classic Beatles album remastered on 180-gram vinyl.',   'abbey-road-vinyl.jpg',   50, 1, 'Rock'),
+        ('Fleetwood Mac - Rumours Vinyl',    31.99, 1, 'Best-selling album with hits like Go Your Own Way.',    'rumours-vinyl.jpg',      40, 0, 'Rock'),
+        ('Miles Davis - Kind of Blue Vinyl', 39.99, 1, 'Essential jazz album on premium vinyl pressing.',       'kind-of-blue-vinyl.jpg', 20, 1, 'Jazz'),
+        ('The Beatles - White Album CD',     15.99, 2, 'Double CD remaster of the iconic White Album.',         'white-album-cd.jpg',     60, 0, 'Rock'),
+        ('Miles Davis - Kind of Blue CD',    16.99, 2, 'Essential jazz masterpiece and legendary recording.',   'kind-of-blue-cd.jpg',    45, 1, 'Jazz'),
+        ('AC/DC - Back in Black CD',         14.99, 2, 'Hard rock classic remastered.',                         'back-in-black-cd.jpg',   50, 0, 'Rock'),
+        ('The Cars - Cars CD',               14.99, 2, 'New wave classic with Drive and Just What I Needed.',   'cars-cars-cd.jpg',       35, 0, 'Rock'),
+        ('U2 - The Joshua Tree CD',          16.99, 2, 'Irish rock band''s most acclaimed work.',               'joshua-tree-cd.jpg',     35, 1, 'Rock'),
+        ('Pearl Jam - Ten CD',               16.99, 2, 'Grunge classic debut album.',                           'ten-cd.jpg',             30, 0, 'Alternative'),
+        ('Sony MDR-7506 Headphones',         99.99, 3, 'Professional studio monitor headphones.',               'headphones.jpg',         40, 1, 'Black'),
+        ('Vinyl Record Storage Crate',       29.99, 3, 'Wooden crate holds up to 100 LP records.',              'record-crate.jpg',       50, 0, 'Brown'),
+        ('Anti-Static Record Cleaning Kit',  24.99, 3, 'Complete kit for maintaining your vinyl collection.',   'cleaning-kit.jpg',       75, 1, 'Blue');
